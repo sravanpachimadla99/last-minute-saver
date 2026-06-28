@@ -1,0 +1,28 @@
+{
+  "short_name": "Life Saver",
+  "name": "The Last-Minute Life Saver — AI Powered Productivity Companion",
+  "icons": [
+    {
+      "src": "assets/icons/icon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ],
+  "start_url": "./index.html",
+  "background_color": "#0A0E1A",
+  "theme_color": "#0A0E1A",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "shortcuts": [
+    {
+      "name": "Today's Tasks",
+      "url": "./index.html#tasks",
+      "description": "View active task list"
+    },
+    {
+      "name": "Focus Mode",
+      "url": "./index.html#focus",
+      "description": "Start a focus timer"
+    }
+  ]
+}

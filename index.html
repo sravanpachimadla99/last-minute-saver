@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Last-Minute Life Saver — AI Powered Productivity Companion</title>
+  
+  <!-- PWA Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0A0E1A">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="assets/icons/icon.svg">
+
+  <!-- Core & Component Stylesheets -->
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  
+  <!-- Page Stylesheets -->
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/tasks.css">
+  <link rel="stylesheet" href="css/calendar.css">
+  <link rel="stylesheet" href="css/chat.css">
+  <link rel="stylesheet" href="css/analytics.css">
+  <link rel="stylesheet" href="css/focus.css">
+  <link rel="stylesheet" href="css/gamification.css">
+  <link rel="stylesheet" href="css/goals.css">
+</head>
+<body>
+
+  <!-- Loading Splash Screen -->
+  <div class="splash-screen" id="splash-screen">
+    <div class="splash-logo">⚡</div>
+    <h1 class="splash-title">Last-Minute Life Saver</h1>
+    <div class="splash-subtitle">AI Productivity Companion</div>
+    <div class="splash-loader">
+      <div class="splash-loader-bar"></div>
+    </div>
+  </div>
+
+  <!-- Background Particles -->
+  <div class="particles-container" id="particles-container"></div>
+
+  <!-- Main Application Wrapper -->
+  <div class="app">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="app__sidebar" id="sidebar">
+      <!-- Injected by sidebar.js -->
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="app__main">
+      
+      <!-- Top Navigation Header -->
+      <header class="app__header" id="header">
+        <!-- Injected by header.js -->
+      </header>
+
+      <!-- Main Display Content Area -->
+      <main class="app__content" id="app-content">
+        <!-- SPA Pages are dynamically loaded here -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Global Modal Overlay Container -->
+  <div class="modal-overlay hidden" id="modal-overlay">
+    <div class="modal" id="modal-container">
+      <!-- Custom modal content injected by modal.js -->
+    </div>
+  </div>
+
+  <!-- Global Toast Notifications Stack -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Audio Synthesizer Node -->
+  <div id="audio-synthesizer-placeholder" class="hidden"></div>
+
+  <!-- Entry Script (ES Module) -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

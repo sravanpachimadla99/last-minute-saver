@@ -1,0 +1,89 @@
+/* ============================================
+// DASHBOARD STYLES
+// Specific layouts for smart dashboard items
+// ============================================ */
+
+.dashboard-hero {
+  background: var(--gradient-hero);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  position: relative;
+  overflow: hidden;
+}
+
+.dashboard-hero::before {
+  content: '';
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, var(--color-primary-glow) 0%, transparent 70%);
+  filter: blur(20px);
+  pointer-events: none;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--space-6);
+  margin-top: var(--space-6);
+}
+
+.priority-list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-4);
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.priority-list-item:hover {
+  background: var(--bg-tertiary);
+  transform: translateX(3px);
+  border-color: var(--color-primary-glow);
+}
+
+.habit-checkbox {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--border-color-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--duration-fast);
+}
+
+.habit-checkbox.active {
+  background: var(--gradient-accent);
+  border-color: var(--color-accent);
+  color: var(--text-inverse);
+  box-shadow: 0 0 10px var(--color-accent-glow);
+}
+
+/* Burnout Widget Colors */
+.burnout-card.danger {
+  border-color: var(--color-danger);
+  background: rgba(255, 107, 107, 0.05);
+}
+
+.burnout-card.warning {
+  border-color: var(--color-warning);
+  background: rgba(253, 203, 110, 0.05);
+}
+
+.burnout-card.success {
+  border-color: var(--color-success);
+  background: rgba(0, 184, 148, 0.05);
+}
+
+@media (max-width: 1024px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}

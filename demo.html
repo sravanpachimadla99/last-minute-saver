@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Last Minute Saver — Hackathon Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070B14;
+      --surface: #0D1220;
+      --surface2: #131929;
+      --border: rgba(255,255,255,0.06);
+      --primary: #6C63FF;
+      --primary-glow: rgba(108,99,255,0.35);
+      --accent: #00D4AA;
+      --accent2: #FF6B6B;
+      --gold: #FFD700;
+      --text: #F0F4FF;
+      --text-muted: #6B7A99;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 3rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 20%, rgba(108,99,255,0.18) 0%, transparent 70%),
+                  radial-gradient(ellipse 60% 40% at 80% 80%, rgba(0,212,170,0.10) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(108,99,255,0.15);
+      border: 1px solid rgba(108,99,255,0.3);
+      color: #A89BFF;
+      border-radius: 99px;
+      padding: 0.4rem 1.2rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+      animation: fadeDown 0.8s ease both;
+    }
+
+    .hero-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.8rem, 8vw, 6rem);
+      font-weight: 800;
+      line-height: 1.05;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.9s ease 0.1s both;
+    }
+
+    .hero-title span {
+      background: linear-gradient(135deg, #6C63FF, #00D4AA);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: var(--text-muted);
+      max-width: 640px;
+      line-height: 1.7;
+      margin-bottom: 3rem;
+      animation: fadeUp 0.9s ease 0.2s both;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeUp 0.9s ease 0.3s both;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #6C63FF, #8B7FFF);
+      color: #fff;
+      padding: 0.85rem 2.2rem;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      box-shadow: 0 0 30px rgba(108,99,255,0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 0 50px rgba(108,99,255,0.6); }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      padding: 0.85rem 2.2rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s, transform 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--primary); background: rgba(108,99,255,0.08); transform: translateY(-3px); }
+
+    /* ── FLOATING CARDS ── */
+    .floating-cards {
+      display: flex;
+      gap: 1.2rem;
+      margin-top: 4rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeUp 1s ease 0.4s both;
+    }
+
+    .mini-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.2rem 1.6rem;
+      text-align: left;
+      min-width: 160px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .mini-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+    .mini-card .icon { font-size: 1.6rem; margin-bottom: 0.5rem; }
+    .mini-card .label { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.2rem; }
+    .mini-card .value { font-weight: 700; font-size: 1.1rem; }
+
+    /* ── SECTION ── */
+    section { padding: 6rem 2rem; max-width: 1200px; margin: 0 auto; }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 560px;
+      line-height: 1.7;
+      margin-bottom: 3rem;
+    }
+
+    /* ── FEATURES GRID ── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--primary), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .feature-card:hover { transform: translateY(-6px); border-color: rgba(108,99,255,0.3); box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
+    .feature-card:hover::before { opacity: 1; }
+
+    .feature-icon {
+      width: 52px; height: 52px;
+      background: linear-gradient(135deg, rgba(108,99,255,0.2), rgba(0,212,170,0.1));
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .feature-title { font-weight: 700; font-size: 1.05rem; margin-bottom: 0.5rem; }
+    .feature-desc { color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; }
+
+    /* ── TECH STACK ── */
+    .tech-strip {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .tech-strip h3 { color: var(--text-muted); font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 2rem; }
+
+    .tech-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    .tech-badge {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 0.5rem 1.4rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .tech-badge:hover { border-color: var(--primary); transform: scale(1.05); }
+
+    /* ── HOW IT WORKS ── */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      position: relative;
+    }
+
+    .step {
+      text-align: center;
+      padding: 2rem 1.5rem;
+    }
+
+    .step-num {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800;
+      font-size: 1.3rem;
+      margin: 0 auto 1.2rem;
+      box-shadow: 0 0 30px var(--primary-glow);
+    }
+
+    .step h4 { font-weight: 700; margin-bottom: 0.5rem; }
+    .step p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; }
+
+    /* ── DEMO VIDEO PLACEHOLDER ── */
+    .demo-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 4rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .demo-box::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(108,99,255,0.12) 0%, transparent 70%);
+    }
+
+    .demo-box .play-btn {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.5rem;
+      font-size: 2rem;
+      box-shadow: 0 0 50px var(--primary-glow);
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      animation: pulse 2s infinite;
+    }
+    .demo-box .play-btn:hover { transform: scale(1.1); box-shadow: 0 0 80px var(--primary-glow); }
+
+    .demo-box h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .demo-box p { color: var(--text-muted); margin-bottom: 2rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 3rem 2rem;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      border-top: 1px solid var(--border);
+    }
+
+    footer strong { color: var(--text); }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 40px var(--primary-glow); }
+      50%       { box-shadow: 0 0 70px rgba(108,99,255,0.6); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-8px); }
+    }
+
+    .float { animation: float 3s ease-in-out infinite; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .features-grid { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─────────────── HERO ─────────────── -->
+  <div class="hero">
+    <div class="badge">🏆 Hackathon Submission 2026</div>
+
+    <h1 class="hero-title">
+      The AI Productivity App<br/>
+      That <span>Never Lets You Miss</span><br/>
+      A Deadline
+    </h1>
+
+    <p class="hero-subtitle">
+      Last Minute Saver is a full-stack, cloud-synced, AI-powered productivity dashboard
+      built entirely with <strong>Vanilla JS</strong>, <strong>Supabase</strong>, and <strong>EmailJS</strong>.
+      No frameworks. Just raw engineering.
+    </p>
+
+    <div class="hero-btns">
+      <a href="http://localhost:3000" class="btn-primary">🚀 Open Live App</a>
+      <a href="#features" class="btn-outline">✨ Explore Features</a>
+    </div>
+
+    <div class="floating-cards">
+      <div class="mini-card float" style="animation-delay: 0s">
+        <div class="icon">⚡</div>
+        <div class="label">Tech Stack</div>
+        <div class="value">Zero Frameworks</div>
+      </div>
+      <div class="mini-card float" style="animation-delay: 0.3s">
+        <div class="icon">☁️</div>
+        <div class="label">Backend</div>
+        <div class="value">Supabase Cloud</div>
+      </div>
+      <div class="mini-card float" style="animation-delay: 0.6s">
+        <div class="icon">🤖</div>
+        <div class="label">AI Engine</div>
+        <div class="value">Gemini API</div>
+      </div>
+      <div class="mini-card float" style="animation-delay: 0.9s">
+        <div class="icon">📧</div>
+        <div class="label">Alerts</div>
+        <div class="value">Live Email Alerts</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─────────────── TECH STRIP ─────────────── -->
+  <div class="tech-strip">
+    <h3>Built With</h3>
+    <div class="tech-badges">
+      <span class="tech-badge">🟨 Vanilla JavaScript</span>
+      <span class="tech-badge">⚡ ES Modules SPA</span>
+      <span class="tech-badge">🟩 Supabase Auth</span>
+      <span class="tech-badge">🗄️ Supabase Database</span>
+      <span class="tech-badge">📧 EmailJS</span>
+      <span class="tech-badge">🤖 Gemini AI API</span>
+      <span class="tech-badge">🎨 CSS Animations</span>
+      <span class="tech-badge">📱 Progressive Web App</span>
+    </div>
+  </div>
+
+  <!-- ─────────────── FEATURES ─────────────── -->
+  <section id="features">
+    <div class="reveal">
+      <div class="section-label">✨ Features</div>
+      <h2 class="section-title">Everything You Need<br/>To Win The Day</h2>
+      <p class="section-desc">Packed with features designed for high-pressure, last-minute productivity sprints.</p>
+    </div>
+
+    <div class="features-grid reveal">
+      <div class="feature-card">
+        <div class="feature-icon">🔐</div>
+        <div class="feature-title">Supabase Auth</div>
+        <div class="feature-desc">Secure registration and login powered by Supabase. Every user gets their own private cloud workspace that persists across devices.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⏰</div>
+        <div class="feature-title">Timed Task Alarms</div>
+        <div class="feature-desc">Set a fixed alarm time on any task. When the clock hits, the app fires a browser notification AND sends a live email alert to your inbox.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🤖</div>
+        <div class="feature-title">Gemini AI Assistant</div>
+        <div class="feature-desc">Chat with a built-in AI assistant powered by Google Gemini. Get priority suggestions, task breakdowns, and productivity advice in real time.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎮</div>
+        <div class="feature-title">Gamification Engine</div>
+        <div class="feature-desc">Earn XP, level up, maintain daily streaks, and unlock badges. Productivity has never felt this rewarding.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <div class="feature-title">Goals & Milestones</div>
+        <div class="feature-desc">Set big-picture goals and break them into trackable milestones. Visual progress rings keep you motivated.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🍅</div>
+        <div class="feature-title">Focus Timer</div>
+        <div class="feature-desc">Built-in Pomodoro-style focus timer with glowing ambient UI. Session history tracked for analytics.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <div class="feature-title">Smart Analytics</div>
+        <div class="feature-desc">Canvas-powered charts showing task completion rates, XP trends, energy patterns, and category breakdowns.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">☁️</div>
+        <div class="feature-title">Real-time Cloud Sync</div>
+        <div class="feature-desc">All tasks, goals, and profile data auto-syncs to Supabase in the background. Works offline-first with localStorage cache.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📧</div>
+        <div class="feature-title">Email Notifications</div>
+        <div class="feature-desc">EmailJS integration sends welcome emails on registration AND deadline alerts when a task alarm fires. Zero backend required.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────── HOW IT WORKS ─────────────── -->
+  <section style="background: var(--surface); border-radius: 32px;">
+    <div class="reveal" style="text-align:center; margin-bottom: 3rem;">
+      <div class="section-label">🗺️ How It Works</div>
+      <h2 class="section-title">From Zero to Productive<br/>in 4 Simple Steps</h2>
+    </div>
+
+    <div class="steps reveal">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h4>Register</h4>
+        <p>Create your account. Supabase Auth secures your session. A welcome email fires instantly.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h4>Add Tasks</h4>
+        <p>Create tasks with deadlines, priorities, and alarm times. Set subtasks and energy levels.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h4>Get Notified</h4>
+        <p>At alarm time, the app plays a sound, shows a notification overlay, and emails you instantly.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h4>Level Up</h4>
+        <p>Complete tasks to earn XP, climb levels, and unlock badges. Log in from any device — data syncs instantly.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────── DEMO SECTION ─────────────── -->
+  <section>
+    <div class="demo-box reveal">
+      <div class="play-btn" onclick="window.open('http://localhost:3000','_blank')">▶</div>
+      <h3>See It Live Right Now</h3>
+      <p>Click the button above to open the running application</p>
+      <a href="http://localhost:3000" class="btn-primary" target="_blank">🚀 Launch Last Minute Saver</a>
+    </div>
+  </section>
+
+  <!-- ─────────────── FOOTER ─────────────── -->
+  <footer>
+    <p>Built with ❤️ for the <strong>2026 Hackathon</strong> &nbsp;·&nbsp; <strong>Last Minute Saver</strong></p>
+    <p style="margin-top: 0.5rem;">Supabase · EmailJS · Gemini AI · Vanilla JavaScript · Zero Frameworks</p>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(el => {
+        if (el.isIntersecting) {
+          el.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
