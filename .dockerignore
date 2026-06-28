@@ -1,0 +1,6 @@
+.git
+.vscode
+Dockerfile
+.dockerignore
+firebase.json
+.firebaserc
